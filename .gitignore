@@ -1,0 +1,8 @@
+node_modules/
+desktop/node_modules/
+dist/
+desktop/dist/
+*.log
+.env
+.env.*
+desktop/release/

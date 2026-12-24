@@ -1,0 +1,73 @@
+{
+  "name": "spindeck",
+  "version": "1.1.4",
+  "description": "SpinDeck — desktop vinyl player widget",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "icon": "node tools/make-icon.cjs",
+    "ui": "npm --prefix .. run build",
+    "start": "npm run ui && npm run prepare-dist && electron .",
+    "prepare-dist": "node tools/copy-dist.cjs",
+    "dist": "npm run ui && npm run prepare-dist && electron-builder --win",
+    "release": "npm run ui && npm run prepare-dist && electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.spindeck.widget",
+    "productName": "SpinDeck",
+    "electronDist": "node_modules/electron/dist",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "smtc.cjs",
+      "extension-server.cjs",
+      "yandex-app.cjs",
+      "smtc-monitor.ps1",
+      "assets/**",
+      "dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../extension",
+        "to": "extension"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "SpinDeck"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "glebpetrov061-cell",
+        "repo": "spindeck"
+      }
+    ]
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "ws": "^8.23.4"
+  }
+}
