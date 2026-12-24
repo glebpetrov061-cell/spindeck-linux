@@ -19,16 +19,24 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
 
-      - name: Install dependencies
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install desktop dependencies
+        working-directory: desktop
         run: npm ci
 
       - name: Build frontend
         run: npm run build
 
       - name: Build Linux package
+        working-directory: desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --linux --publish never
@@ -40,7 +48,7 @@ jobs:
           files: |
             desktop/release/*.AppImage
             desktop/release/*.deb
-            release/*.AppImage
-            release/*.deb
+            desktop/release/*.tar.gz
+            desktop/release/latest*.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
